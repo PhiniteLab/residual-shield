@@ -1,0 +1,51 @@
+# A tag such as v0.1.0 gives a GitHub release with the wheel and the source archive.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: build
+        run: |
+          python -m pip install build
+          python -m build
+      - name: the tag names the version of the package
+        run: test -f "dist/residual_shield-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+      - name: the wheel flies
+        run: |
+          python -m pip install dist/*.whl
+          uavsim fly --wind-e 8
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - name: attach to the release, which may exist already
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber

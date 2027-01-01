@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export compact CSV tables from the stored experiment result data.
 
-The script reads ``experiments/results/data`` and writes method-comparison tables
-under ``experiments/results/tables``.
+The script reads ``experiments/paper-benchmark/raw`` and writes method-comparison tables
+under ``experiments/paper-benchmark/tables``.
 """
 from __future__ import annotations
 
@@ -11,8 +11,10 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "experiments" / "results" / "data"
-OUT = ROOT / "experiments" / "results" / "tables"
+PAPER = ROOT / "experiments" / "paper-benchmark"
+COMPARATIVE = PAPER / "raw" / "full-duration" / "comparative"
+COARSE_COMPARATIVE = PAPER / "raw" / "coarse-20x50" / "comparative"
+OUT = PAPER / "tables"
 
 METHOD_LABEL = {
     "fixed_matlab_autopilot": "Baseline",
@@ -63,10 +65,10 @@ def profile_summary(ep: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    full = ordered(pd.read_csv(DATA / "aggregate_by_method.csv"))
-    coarse = ordered(pd.read_csv(DATA / "coarse_20x50_aggregate_by_method.csv"))
-    fight = ordered(pd.read_csv(DATA / "fight_mode_60s_smoke.csv"))
-    ep = pd.read_csv(DATA / "all_episode_summary.csv")
+    full = ordered(pd.read_csv(COMPARATIVE / "aggregate_by_method.csv"))
+    coarse = ordered(pd.read_csv(COARSE_COMPARATIVE / "aggregate_by_method.csv"))
+    fight = ordered(pd.read_csv(COMPARATIVE / "fight_mode_60s_smoke.csv"))
+    ep = pd.read_csv(COMPARATIVE / "all_episode_summary.csv")
 
     write_csv(full, "full_duration_aggregate.csv")
     write_csv(coarse, "coarse_20x50_aggregate.csv")

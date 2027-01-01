@@ -1,6 +1,6 @@
 # Validation Summary — 2026-05-19
 
-This file records the local validation run after moving claims and results under `experiments/` and limiting figure outputs to PNG files.
+This file records the local validation run after moving claims and results under `experiments/` and limiting figure outputs to PNG files. Paths and commands are those of that date; the layout has changed since.
 
 ## Environment
 

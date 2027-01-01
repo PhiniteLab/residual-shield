@@ -1,118 +1,70 @@
-# Frontend
+# Web interface
 
-The frontend is a Vite + React + TypeScript + Three.js application. It visualizes backend telemetry and provides operator controls for the mission profile, the controller and the wind preset; controller and wind are chosen independently.
+The page in `web/` shows the flight in 3D and controls the simulator. It is written in TypeScript with React, Three.js and Vite. [Getting started](getting-started.md#live-3d-view) shows how to run it; the [live demo](https://phinitelab.github.io/residual-shield/demo/) is the same page with recorded flights.
 
-## Main files
+## Two views
 
-Paths are relative to `src/`.
-
-| File | Responsibility |
+| View | For |
 | --- | --- |
-| `components/scene/SimpleFlightScene.tsx` | Composition root: mounts the backend bridge, the top bar, the 3D canvas and the panels of the active UI mode. |
-| `components/scene/SceneContents.tsx` | Sky, lights and the 3D objects. |
-| `components/scene/constants.ts`, `components/scene/coordinates.ts` | World-to-scene scales, pose mapping and pose smoothing. |
-| `components/scene/aircraft/` | Gripen STL parts and model (`gripenParts.ts`, `GripenModel.tsx`) and aircraft attitude (`AircraftVisualAttitude.tsx`). |
-| `components/scene/world/` | Ground and world pose (`FlightSimWorld.tsx`), runway, scenery and generated textures. |
-| `components/scene/FlightTraces.tsx` | Reference and actual path traces. |
-| `components/scene/CinematicCameraRig.tsx` | Camera of both UI modes. |
-| `components/operator/` | Top bar, flight instruments, mission, controller and effect panels (`options.ts` holds their labels), telemetry summary, diagnostics and charts. |
-| `components/operator/TrajectoryCharts.tsx` | Downsampled telemetry charts, loaded lazily by `ChartStrip.tsx`. |
-| `components/cinematic/` | Cinematic HUD overlay and mission-phase label. |
-| `simulation/backend/BackendTelemetryBridge.ts` | WebSocket connection, command sending and frame sampling. |
-| `simulation/backend/commands.ts` | `backendCommandForEffect`: the command built from an effect preset, a profile and a controller. |
-| `simulation/backend/frameMapper.ts` | `mapBackendFrameToTelemetry`: backend frame to UI telemetry. |
-| `simulation/backend/useBackendLifecycle.ts` | Start/stop/status of the local backend process. |
-| `simulation/math/angles.ts` | Angle wrapping and heading error. |
-| `state/simulationStore.ts` | Zustand store for telemetry history, backend state, and UI mode. |
-| `simulation/contracts/backendMessages.ts` | TypeScript representation of backend command/frame messages. |
-| `simulation/contracts/telemetryTypes.ts` | UI telemetry data shape. |
-| `../vite.config.ts` | Vite config and local backend lifecycle plugin. |
+| Operator | inspecting: controls, flight instruments, route map, telemetry, charts and the state of the connection |
+| Cinematic | watching: a large 3D view with a few numbers |
 
-## UI modes
+## Controls
 
-### Operator
+Controller and wind are chosen independently, so the same wind can be flown with each controller. Both can change in flight.
 
-Operator mode shows controls and diagnostics:
-
-- mission profile selection (Fight Mode or the 200 m circle),
-- controller selection (fixed autopilot, Q-learning, SHARQ-HJB),
-- wind/gust/turbulence presets, independent of the controller,
-- flight instruments,
-- mission/reference telemetry,
-- system/backend status,
-- bounded telemetry charts.
-
-Use this mode when inspecting the algorithm and frame diagnostics.
-
-### Cinematic
-
-Cinematic mode emphasizes the 3D scene:
-
-- larger visual view,
-- compact HUD that names the active controller,
-- guided chase camera,
-- reduced side-panel clutter.
-
-Use this mode when visually checking whether the simulated aircraft, reference trace, and camera remain stable.
-
-## 3D scene components
-
-| Component | Role |
+| Controller | Sends |
 | --- | --- |
-| `FlightSimWorld` | Ground, runway, terrain, clouds, trees, and world pose mapping. |
-| `GripenModel` | Visual-only STL aircraft shell and control-surface animation. |
-| `GripenLoadingPlaceholder` | Simple fallback aircraft if STL loading fails. |
-| `AircraftVisualAttitude` | Quaternion-smoothed aircraft attitude. |
-| `ReferencePathTrace` | Reference and actual path traces. |
-| `StableTraceLine` | Persistent `BufferGeometry` trace renderer. |
-| `CinematicCameraRig` | Guided camera in cinematic mode. |
+| Fixed autopilot (default) | `fixed_matlab_autopilot` |
+| Q-learning | `online_q_learning` |
+| SHARQ-HJB | `sharq_hjb` |
 
-`BackendTelemetryBridge` is not a 3D component: it renders nothing and is mounted next to the canvas.
+| Route | Sends |
+| --- | --- |
+| Classic circle (default) | `runway_takeoff_accel_200`, the mission of the paper |
+| Circle, Figure eight, Racetrack, Square, Survey lines, Spiral | the matching [`route_` profile](routes.md) |
+| Draw your own | `route_custom` with the points you set on the map |
+| Fight mode | `fight_mode`; the extra rolls are drawn for show and are not part of the simulation |
 
-## Telemetry mapping
+The wind presets are Calm, Headwind, Tailwind, Crosswind, Turbulence and Gust.
 
-The frontend receives backend `simulation_frame` messages and converts them into `TelemetryPoint` values for rendering and charts. The backend remains the source of truth. Frontend smoothing does not feed back into the simulator.
+Keys: space starts and stops, `R` resets, `V` changes the view, `1` `2` `3` choose the controller, `?` lists them all.
 
-Main mapped quantities:
+The page offers the three built-in controllers only. A controller of your own flies in [Python](gymnasium.md#your-own-controller).
 
-- position and altitude,
-- roll/pitch/yaw,
-- target and reference positions,
-- target airspeed/altitude/heading,
-- actuator commands and throttle,
-- wind/gust/turbulence diagnostics,
-- the `rl_metrics.reward` value.
+## The land
 
-## Residual method display
+The flight takes off from a real place: Page Municipal Airport in Arizona, beside Lake Powell. Aerial photos and heights come from the US Geological Survey (NAIP and 3DEP, public domain). The land is turned by about 10 degrees, so that the real runway points to the simulator's north, and the ground around the runway, which really falls by 20 m, is made level. It is scenery only: the simulator itself knows a flat ground.
 
-The UI does not display residual diagnostics. Of `rl_metrics`, it maps only `reward` into its telemetry data. To inspect the residual supervisor during a live run, read the `rl_metrics` object in the WebSocket frames (see [api-websocket.md](api-websocket.md#residual-supervisor-diagnostics)).
+`uv run scripts/build_world.py web/public/world --cache /tmp/world-cache` downloads the data again and writes the files. The flight starts once the land is on the screen.
 
-## Fight Mode visualization
+## Connection to the simulator
 
-`fight_mode` uses backend reference data plus frontend visual smoothing:
+The page connects to `ws://localhost:8000/ws/uav-digital-twin`. To use another address, set `VITE_BACKEND_WS_URL` before `npm run dev` or `npm run build`.
 
-- bank direction is derived from target-heading error,
-- climb/dive visual pitch is derived from altitude-command error,
-- aircraft attitude uses quaternion slerp,
-- the camera follows faster than in normal profiles but remains smoothed,
-- world and trace pose are smoothed to avoid 10 Hz telemetry snapping.
+With `npm run dev`, the buttons **Start** and **Stop** run the simulator as a child process. The development server answers `GET /api/backend/status` and `POST /api/backend/start` and `/stop` for them. If a simulator already runs on port 8000, the page uses that one.
 
-The extra visual effects do not change the physics model or controller decisions.
+## The demo
 
-## Performance rules
+`VITE_DEMO=true npm run build` makes the static demo. It needs no simulator: it replays flights recorded with the real one and says so. It opens with the figure eight in a crosswind; five routes, the three controllers and the wind can be chosen. The paths of the other two controllers stay visible as thin traces. `scripts/record_demo_flights.py` records the flights again.
 
-The scene is designed for bounded memory use:
+## Source
 
-- keep telemetry history bounded,
-- keep chart data downsampled,
-- avoid unbounded arrays in render loops,
-- reuse `BufferGeometry` and typed arrays where possible,
-- dispose Three.js resources when replacing them,
-- prefer `InstancedMesh` for repeated terrain/cloud/tree elements.
+Paths are relative to `web/src/`.
 
-Run:
+| Folder | Content |
+| --- | --- |
+| `simulation/backend/` | WebSocket connection, commands, and the mapping from frames to telemetry |
+| `simulation/contracts/` | TypeScript types of commands, frames and telemetry |
+| `state/simulationStore.ts` | The state shared by all components |
+| `components/scene/` | 3D view: aircraft, landscape, traces, camera |
+| `components/operator/`, `components/cinematic/` | The two views |
+| `components/routes/` | Route list and route editor |
+| `components/hud/` | Route map and number displays |
+| `demo/` | The static demo |
 
-```bash
-npm run lint
-npm run build
-```
+## Rules for changes
+
+- The simulator decides where the aircraft is. The page may smooth the ten samples per second for the eye, but nothing flows back.
+- Keep memory bounded: telemetry history has a limit, charts are thinned out, geometry is reused and disposed.
+- A new field in the frame needs the type in `simulation/contracts/`, the mapping in `simulation/backend/` and the page [WebSocket API](api-websocket.md).

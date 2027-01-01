@@ -7,7 +7,7 @@ authors:
   - family-names: "Temiz"
     given-names: "Batuhan"
 year: 2026
-version: "0.0.0"
+version: "0.1.0"
 date-released: "2027-01-01"
 license: "Apache-2.0"
 repository-code: "https://github.com/PhiniteLab/residual-shield"

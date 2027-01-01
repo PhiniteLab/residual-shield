@@ -1,0 +1,33 @@
+name: Bug
+description: Something does not work as the documentation says.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: The shortest command or script that shows the problem, with its output.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Simulator, Supervisors, Gymnasium environment, Command line, Web interface, Experiments, Documentation, Other]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Operating system, Python, and the output of `pip show residual-shield`.
+      placeholder: Ubuntu 24.04, Python 3.12, residual-shield 0.1.0
+    validations:
+      required: true

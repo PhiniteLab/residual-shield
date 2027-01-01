@@ -2,53 +2,68 @@ name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  python:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout
-        uses: actions/checkout@v7
-
-      - name: setup python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-
-      - name: install backend
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e './backend[dev,experiments]'
-
+          cache: pip
+      - name: install
+        run: python -m pip install -e '.[dev,experiments]'
       - name: lint
         run: make lint
-
-      - name: type (backend)
-        run: |
-          cd backend
-          pyright src tests
-
-      - name: test
+      - name: types
+        run: pyright
+      - name: tests
         run: make test
 
-  frontend:
+  examples:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout
-        uses: actions/checkout@v7
-
-      - name: setup node
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          node-version-file: .nvmrc
+          python-version: "3.12"
+          cache: pip
+      - name: install as a user does
+        run: python -m pip install '.[rl]'
+      - name: first flight
+        run: uavsim fly --wind-e 8
+      - name: every example
+        run: |
+          for example in examples/*.py; do
+            echo "== $example"
+            timeout 180 python "$example"
+          done
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
           cache: npm
-
-      - name: install frontend
+          cache-dependency-path: web/package-lock.json
+      - name: install
         run: npm ci
-
-      - name: type (frontend)
+      - name: types
         run: npm run lint
-
       - name: build
         run: npm run build
