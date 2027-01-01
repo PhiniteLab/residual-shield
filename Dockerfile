@@ -11,7 +11,7 @@ EXPOSE 8000
 # All interfaces of the container; compose.yaml decides who reaches it from outside.
 CMD ["uavsim", "serve", "--host", "0.0.0.0"]
 
-FROM node:22-slim AS web-build
+FROM node:26-slim AS web-build
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
