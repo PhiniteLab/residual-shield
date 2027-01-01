@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "commit": "ed242e9ad150d356631023e355d5856919c95401",
+  "source_sha256": "abb39df2885defc44f01e44534ed54167949ffb1960a6a084522a5b655324698",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1"
+  },
+  "items": [
+    {
+      "name": "1a test suite",
+      "passed": true,
+      "evidence": "109 passed, 15 warnings in 62.74s (0:01:02)"
+    },
+    {
+      "name": "1b stored episodes",
+      "passed": true,
+      "evidence": "largest relative deviation: orbit_crosswind_turbulence_low_alt/fixed_matlab_autopilot: 1.3e-05, high_altitude_headwind_climb/online_q_learning: 4.4e-16, fight_vertical_gust/sharq_hjb: 2.2e-16, fight_crosswind_turbulence/fixed_matlab_autopilot: 4.4e-16, low_speed_vertical_shear_hold/online_q_learning: 1.9e-05, racetrack_reverse_vertical_mixed/sharq_hjb: 2.2e-16"
+    },
+    {
+      "name": "2a calm circle",
+      "passed": true,
+      "evidence": "max path error over the last 40 s: 1.812 m"
+    },
+    {
+      "name": "2b turbulence",
+      "passed": true,
+      "evidence": "std for label 1 over 100 runs: u 1.006, v 1.015, w 1.000 m/s"
+    },
+    {
+      "name": "3 no-op q",
+      "passed": true,
+      "evidence": "forced to no-op: identical states over 90 s; control, free to act: different states"
+    },
+    {
+      "name": "3 no-op hjb",
+      "passed": true,
+      "evidence": "forced to no-op: identical states over 90 s; control, free to act: different states"
+    },
+    {
+      "name": "4 shared setups",
+      "passed": true,
+      "evidence": "2400 runs of 2 campaigns, 240 scenario-seed pairs, 240 distinct setups"
+    }
+  ]
+}

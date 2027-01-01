@@ -1,0 +1,922 @@
+{
+  "verdicts": [
+    {
+      "name": "P1",
+      "main": {
+        "name": "P1",
+        "conditions": [
+          {
+            "name": "1 median path reduction",
+            "value": 0.007921690147868865,
+            "required": ">= 0.10",
+            "holds": false
+          },
+          {
+            "name": "2 sign-flip p, Holm",
+            "value": 0.010579894201057989,
+            "required": "< 0.05",
+            "holds": true
+          },
+          {
+            "name": "3 scenarios with HJB better",
+            "value": 19,
+            "required": ">= 16",
+            "holds": true
+          },
+          {
+            "name": "4a extra failures of HJB",
+            "value": 0,
+            "required": "<= 0",
+            "holds": true
+          },
+          {
+            "name": "4b median altitude RMS ratio",
+            "value": 1.0843417888480893,
+            "required": "<= 1.10",
+            "holds": true
+          },
+          {
+            "name": "4c median airspeed RMS ratio",
+            "value": 1.0245722761066407,
+            "required": "<= 1.10",
+            "holds": true
+          }
+        ]
+      },
+      "lookahead": {
+        "name": "P1",
+        "conditions": [
+          {
+            "name": "1 median path reduction",
+            "value": 0.010486108632115243,
+            "required": ">= 0.10",
+            "holds": false
+          },
+          {
+            "name": "2 sign-flip p, Holm",
+            "value": 5.999940000599994e-05,
+            "required": "< 0.05",
+            "holds": true
+          },
+          {
+            "name": "3 scenarios with HJB better",
+            "value": 19,
+            "required": ">= 16",
+            "holds": true
+          },
+          {
+            "name": "4a extra failures of HJB",
+            "value": 0,
+            "required": "<= 0",
+            "holds": true
+          },
+          {
+            "name": "4b median altitude RMS ratio",
+            "value": 1.078867001943161,
+            "required": "<= 1.10",
+            "holds": true
+          },
+          {
+            "name": "4c median airspeed RMS ratio",
+            "value": 1.0238801426752666,
+            "required": "<= 1.10",
+            "holds": true
+          }
+        ]
+      },
+      "supported": false,
+      "outcome": "NOT SUPPORTED"
+    },
+    {
+      "name": "P2",
+      "main": {
+        "name": "P2",
+        "conditions": [
+          {
+            "name": "1 median path reduction",
+            "value": -0.001865875277157203,
+            "required": ">= 0.10",
+            "holds": false
+          },
+          {
+            "name": "2 sign-flip p, Holm",
+            "value": 0.19283807161928382,
+            "required": "< 0.05",
+            "holds": false
+          },
+          {
+            "name": "3 scenarios with HJB better",
+            "value": 7,
+            "required": ">= 16",
+            "holds": false
+          },
+          {
+            "name": "4a extra failures of HJB",
+            "value": 0,
+            "required": "<= 0",
+            "holds": true
+          },
+          {
+            "name": "4b median altitude RMS ratio",
+            "value": 1.01475745278846,
+            "required": "<= 1.10",
+            "holds": true
+          },
+          {
+            "name": "4c median airspeed RMS ratio",
+            "value": 0.9574855454903841,
+            "required": "<= 1.10",
+            "holds": true
+          }
+        ]
+      },
+      "lookahead": {
+        "name": "P2",
+        "conditions": [
+          {
+            "name": "1 median path reduction",
+            "value": -0.00040951138247402596,
+            "required": ">= 0.10",
+            "holds": false
+          },
+          {
+            "name": "2 sign-flip p, Holm",
+            "value": 0.12175878241217587,
+            "required": "< 0.05",
+            "holds": false
+          },
+          {
+            "name": "3 scenarios with HJB better",
+            "value": 8,
+            "required": ">= 16",
+            "holds": false
+          },
+          {
+            "name": "4a extra failures of HJB",
+            "value": 0,
+            "required": "<= 0",
+            "holds": true
+          },
+          {
+            "name": "4b median altitude RMS ratio",
+            "value": 1.0253003889971062,
+            "required": "<= 1.10",
+            "holds": true
+          },
+          {
+            "name": "4c median airspeed RMS ratio",
+            "value": 0.9582679361256186,
+            "required": "<= 1.10",
+            "holds": true
+          }
+        ]
+      },
+      "supported": false,
+      "outcome": "NOT SUPPORTED"
+    }
+  ],
+  "main": {
+    "contrasts": {
+      "P1: hjb+tecs / none+tecs": {
+        "median_path_ratio": 0.9920783098521311,
+        "worst_path_ratio": 1.030914040896142,
+        "worst_scenario": "s02",
+        "better_scenarios": 19,
+        "median_altitude_ratio": 1.0843417888480893,
+        "worst_altitude_ratio": 1.7749417148582194,
+        "median_airspeed_ratio": 1.0245722761066407,
+        "worst_airspeed_ratio": 1.9142744787710182,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 1.0,
+          "s02": 1.030914040896142,
+          "s03": 0.9916865994197299,
+          "s04": 0.9653697953010196,
+          "s05": 0.9722004997095868,
+          "s06": 1.019048791065347,
+          "s07": 0.9164048898895846,
+          "s08": 0.9804514877640064,
+          "s09": 0.9728485881686515,
+          "s10": 0.9906291146244186,
+          "s11": 0.9924700202845324,
+          "s12": 1.0000917035785446,
+          "s13": 0.97571620191637,
+          "s14": 0.9568155510182613,
+          "s15": 1.0128187237508564,
+          "s16": 0.9743654453264141,
+          "s17": 0.9998970513267449,
+          "s18": 0.9984174403564146,
+          "s19": 0.9780688069006541,
+          "s20": 0.9940968370464551,
+          "s21": 0.9996020563539226,
+          "s22": 0.9925115274017685,
+          "s23": 0.9647804333332347,
+          "s24": 0.9960581357215738
+        }
+      },
+      "P2: hjb+tecs / q+tecs": {
+        "median_path_ratio": 1.0018658752771572,
+        "worst_path_ratio": 1.1092677720589659,
+        "worst_scenario": "s22",
+        "better_scenarios": 7,
+        "median_altitude_ratio": 1.01475745278846,
+        "worst_altitude_ratio": 1.0960475195534105,
+        "median_airspeed_ratio": 0.9574855454903841,
+        "worst_airspeed_ratio": 1.017905246943519,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 1.0,
+          "s02": 1.011463087160648,
+          "s03": 0.9979122800974707,
+          "s04": 1.0047332779601572,
+          "s05": 0.9933460144481061,
+          "s06": 1.0838668869060826,
+          "s07": 1.0173388235711556,
+          "s08": 1.0011127341557051,
+          "s09": 0.993242025042865,
+          "s10": 0.9854329536085106,
+          "s11": 1.0326245704211388,
+          "s12": 1.0011523365903194,
+          "s13": 1.002579413963995,
+          "s14": 1.0049842922232604,
+          "s15": 1.0003974347476952,
+          "s16": 1.0029414794566498,
+          "s17": 1.0,
+          "s18": 0.997834814472213,
+          "s19": 0.9610943524462142,
+          "s20": 1.0089262415017637,
+          "s21": 1.0051950653140411,
+          "s22": 1.1092677720589659,
+          "s23": 0.9866699006836795,
+          "s24": 1.0117420924509906
+        }
+      },
+      "P1 without TECS: hjb / none": {
+        "median_path_ratio": 0.9996920106106035,
+        "worst_path_ratio": 1.0703986543852715,
+        "worst_scenario": "s19",
+        "better_scenarios": 16,
+        "median_altitude_ratio": 3.5494330767126807,
+        "worst_altitude_ratio": 16.834981713210308,
+        "median_airspeed_ratio": 1.3779437106022394,
+        "worst_airspeed_ratio": 3.282140401684321,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 1.0,
+          "s02": 0.9840309030097283,
+          "s03": 0.9979967518757736,
+          "s04": 1.0219458236929337,
+          "s05": 0.9912118614218326,
+          "s06": 0.9999094043655146,
+          "s07": 0.9788726026983666,
+          "s08": 0.994573693791748,
+          "s09": 0.9720805898710516,
+          "s10": 1.0690733264233556,
+          "s11": 0.9997841081698748,
+          "s12": 1.0000075733074072,
+          "s13": 0.9914745755486339,
+          "s14": 0.9844840040641971,
+          "s15": 0.9988046125206218,
+          "s16": 0.9964602025920763,
+          "s17": 0.9996351501964977,
+          "s18": 1.0044601140405558,
+          "s19": 1.0703986543852715,
+          "s20": 0.9807717727949488,
+          "s21": 0.9998498011591602,
+          "s22": 0.9997488710247093,
+          "s23": 1.0231539340408902,
+          "s24": 1.0049925190692113
+        }
+      },
+      "P2 without TECS: hjb / q": {
+        "median_path_ratio": 1.0010575394468648,
+        "worst_path_ratio": 1.2361364099536123,
+        "worst_scenario": "s10",
+        "better_scenarios": 9,
+        "median_altitude_ratio": 0.9947586870636103,
+        "worst_altitude_ratio": 1.3423744695051083,
+        "median_airspeed_ratio": 0.9874095216091153,
+        "worst_airspeed_ratio": 1.1489320313467737,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 1.0,
+          "s02": 0.9995596933192508,
+          "s03": 1.0242476563652887,
+          "s04": 1.0440899681519102,
+          "s05": 0.9977793878696046,
+          "s06": 1.015622496025152,
+          "s07": 0.9748480109324927,
+          "s08": 0.9969754140107796,
+          "s09": 1.0110909718919496,
+          "s10": 1.2361364099536123,
+          "s11": 1.0672164882115323,
+          "s12": 0.9999061147471702,
+          "s13": 1.0084345065326363,
+          "s14": 0.9996131104947035,
+          "s15": 1.0011026959882767,
+          "s16": 0.9998389054067075,
+          "s17": 1.000141871736028,
+          "s18": 1.0010123829054527,
+          "s19": 1.0427627948044116,
+          "s20": 1.006971964063393,
+          "s21": 0.9995969137373785,
+          "s22": 1.0570972291333631,
+          "s23": 1.0147085714736277,
+          "s24": 0.9918060317648493
+        }
+      },
+      "TECS alone: none+tecs / none": {
+        "median_path_ratio": 0.9969515471076706,
+        "worst_path_ratio": 1.1581711279131934,
+        "worst_scenario": "s03",
+        "better_scenarios": 13,
+        "median_altitude_ratio": 17.53281790162005,
+        "worst_altitude_ratio": 41.01858045077643,
+        "median_airspeed_ratio": 5.857710110616557,
+        "worst_airspeed_ratio": 9.52627659007731,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 0.9946396969090231,
+          "s02": 1.0784371651273188,
+          "s03": 1.1581711279131934,
+          "s04": 0.9797028975847649,
+          "s05": 0.9648566771717976,
+          "s06": 1.0232708181707282,
+          "s07": 0.9837254917684607,
+          "s08": 0.9783177581711651,
+          "s09": 0.9486462653673168,
+          "s10": 1.115466628810083,
+          "s11": 1.0417505802255236,
+          "s12": 0.8966230618332718,
+          "s13": 1.0048031210042063,
+          "s14": 0.9858273791074667,
+          "s15": 0.9786995511634118,
+          "s16": 1.0728652340275198,
+          "s17": 0.9795870040319866,
+          "s18": 1.007241630459709,
+          "s19": 1.1135087217182729,
+          "s20": 0.9992633973063182,
+          "s21": 0.9909527676089622,
+          "s22": 0.8831671511540853,
+          "s23": 1.0117473399207932,
+          "s24": 1.0315285192407813
+        }
+      },
+      "HJB against course: hjb / course": {
+        "median_path_ratio": 3.9767822633441314,
+        "worst_path_ratio": 13.60025375378941,
+        "worst_scenario": "s15",
+        "better_scenarios": 0,
+        "median_altitude_ratio": 3.4425824216235226,
+        "worst_altitude_ratio": 17.25100160846592,
+        "median_airspeed_ratio": 1.3954320090646668,
+        "worst_airspeed_ratio": 3.3575879299627944,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 2.188807508413414,
+          "s02": 3.2210355246357025,
+          "s03": 1.4143508709175958,
+          "s04": 5.549292579583015,
+          "s05": 9.057890413501728,
+          "s06": 3.2075328228115576,
+          "s07": 6.445682776812488,
+          "s08": 3.9461554134368435,
+          "s09": 2.966264539812677,
+          "s10": 1.9474494245388132,
+          "s11": 1.9445580384041947,
+          "s12": 7.144168175829346,
+          "s13": 6.902798333542394,
+          "s14": 7.030652036518061,
+          "s15": 13.60025375378941,
+          "s16": 3.733246945759548,
+          "s17": 3.26148758043979,
+          "s18": 2.5137444118901464,
+          "s19": 2.2891014511580687,
+          "s20": 4.403393076042408,
+          "s21": 4.007409113251419,
+          "s22": 4.269488951585537,
+          "s23": 4.275151830835194,
+          "s24": 4.100114690435154
+        }
+      },
+      "HJB with TECS against course: hjb+tecs / course": {
+        "median_path_ratio": 3.8611186798823303,
+        "worst_path_ratio": 13.497321193683641,
+        "worst_scenario": "s15",
+        "better_scenarios": 0,
+        "median_altitude_ratio": 23.74955070520304,
+        "worst_altitude_ratio": 45.009255219811735,
+        "median_airspeed_ratio": 5.93294698907078,
+        "worst_airspeed_ratio": 10.908838184922834,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 2.1770748367605126,
+          "s02": 3.6391845329537604,
+          "s03": 1.6277031849781087,
+          "s04": 5.135678739499755,
+          "s05": 8.571941890929683,
+          "s06": 3.3449992390205296,
+          "s07": 5.936139223332502,
+          "s08": 3.805776357912865,
+          "s09": 2.816158945194386,
+          "s10": 2.0129192991482556,
+          "s11": 2.010924792294841,
+          "s12": 6.40616484703013,
+          "s13": 6.825714129666884,
+          "s14": 6.736216563156602,
+          "s15": 13.497321193683641,
+          "s16": 3.916461001851795,
+          "s17": 3.195747903772351,
+          "s18": 2.5167162198867077,
+          "s19": 2.329069872565925,
+          "s20": 4.459931297483077,
+          "s21": 3.9701691713610208,
+          "s22": 3.7433758875051075,
+          "s23": 4.078600075398605,
+          "s24": 4.191786001217917
+        }
+      }
+    },
+    "arms": {
+      "none": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 10.9206596962777,
+          "worst": 18.12903862789214
+        },
+        "max_path_error_m": {
+          "median": 21.887585601235678,
+          "worst": 34.37650529939404
+        },
+        "final_path_error_m": {
+          "median": 9.801116118465472,
+          "worst": 23.815597290548606
+        },
+        "altitude_rms_m": {
+          "median": 0.4033381237236218,
+          "worst": 1.0899346431701307
+        },
+        "airspeed_rms_mps": {
+          "median": 0.4920843757320632,
+          "worst": 0.9282168525817266
+        },
+        "activity": {
+          "median": 0.023798971897904246,
+          "worst": 0.03281293578003473
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "residual_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        }
+      },
+      "q": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 10.724493599926086,
+          "worst": 18.009710706200373
+        },
+        "max_path_error_m": {
+          "median": 22.83649269106782,
+          "worst": 34.987252369598295
+        },
+        "final_path_error_m": {
+          "median": 9.386753245509322,
+          "worst": 23.6644050802241
+        },
+        "altitude_rms_m": {
+          "median": 1.677482572868128,
+          "worst": 3.951113879181393
+        },
+        "airspeed_rms_mps": {
+          "median": 1.0533264401918556,
+          "worst": 2.007682090567031
+        },
+        "activity": {
+          "median": 0.02479833293813845,
+          "worst": 0.03432360645104318
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "residual_active_fraction": {
+          "median": 0.29231111111111113,
+          "worst": 0.8567
+        }
+      },
+      "hjb": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 10.973070271417532,
+          "worst": 17.969718124141274
+        },
+        "max_path_error_m": {
+          "median": 22.777569597955072,
+          "worst": 33.145042606973604
+        },
+        "final_path_error_m": {
+          "median": 9.688505936663848,
+          "worst": 23.613278750162504
+        },
+        "altitude_rms_m": {
+          "median": 1.4674519062594857,
+          "worst": 3.764145442202378
+        },
+        "airspeed_rms_mps": {
+          "median": 0.8064532573843279,
+          "worst": 1.347953471699262
+        },
+        "activity": {
+          "median": 0.024716447520069247,
+          "worst": 0.03435446544459084
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "residual_active_fraction": {
+          "median": 0.1325277777777778,
+          "worst": 0.4129888888888889
+        }
+      },
+      "none+tecs": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 11.34538376762525,
+          "worst": 17.491923970827173
+        },
+        "max_path_error_m": {
+          "median": 22.928935229553513,
+          "worst": 34.02269021836492
+        },
+        "final_path_error_m": {
+          "median": 8.347785216244867,
+          "worst": 24.295326704863008
+        },
+        "altitude_rms_m": {
+          "median": 7.152009121475038,
+          "worst": 11.461242601322075
+        },
+        "airspeed_rms_mps": {
+          "median": 2.901352165378543,
+          "worst": 4.501833089335827
+        },
+        "activity": {
+          "median": 0.02527751105176739,
+          "worst": 0.03417367006170065
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 1.0,
+          "worst": 1.0
+        },
+        "residual_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        }
+      },
+      "q+tecs": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 10.927569147289999,
+          "worst": 17.68068562324047
+        },
+        "max_path_error_m": {
+          "median": 23.018515793263347,
+          "worst": 35.123216557872944
+        },
+        "final_path_error_m": {
+          "median": 7.57535364490879,
+          "worst": 23.669976664278966
+        },
+        "altitude_rms_m": {
+          "median": 8.428547476385237,
+          "worst": 11.698682614866906
+        },
+        "airspeed_rms_mps": {
+          "median": 3.371457985268008,
+          "worst": 4.9364705016745045
+        },
+        "activity": {
+          "median": 0.02678807349815117,
+          "worst": 0.03606700056212229
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 1.0,
+          "worst": 1.0
+        },
+        "residual_active_fraction": {
+          "median": 0.710088888888889,
+          "worst": 0.9583333333333334
+        }
+      },
+      "hjb+tecs": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 11.03733634677744,
+          "worst": 17.68771254207022
+        },
+        "max_path_error_m": {
+          "median": 23.109516890449108,
+          "worst": 34.60655560890045
+        },
+        "final_path_error_m": {
+          "median": 7.221704412566316,
+          "worst": 23.586486079405006
+        },
+        "altitude_rms_m": {
+          "median": 8.694947661503143,
+          "worst": 12.476894567691279
+        },
+        "airspeed_rms_mps": {
+          "median": 3.1152281356585068,
+          "worst": 4.387003222813222
+        },
+        "activity": {
+          "median": 0.026557752485906645,
+          "worst": 0.03577478648545551
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 1.0,
+          "worst": 1.0
+        },
+        "residual_active_fraction": {
+          "median": 0.5371,
+          "worst": 0.9466888888888889
+        }
+      },
+      "course": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 2.7464666341015347,
+          "worst": 6.027737331172801
+        },
+        "max_path_error_m": {
+          "median": 8.728066256641583,
+          "worst": 23.536726893853263
+        },
+        "final_path_error_m": {
+          "median": 1.3203867124932485,
+          "worst": 3.6826311489706085
+        },
+        "altitude_rms_m": {
+          "median": 0.41950629857349897,
+          "worst": 0.7597071978952549
+        },
+        "airspeed_rms_mps": {
+          "median": 0.49583172499304823,
+          "worst": 0.9147201748686958
+        },
+        "activity": {
+          "median": 0.023375462735934292,
+          "worst": 0.03275013101572325
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "residual_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        }
+      }
+    }
+  },
+  "lookahead": {
+    "contrasts": {
+      "P1: hjb+tecs / none+tecs": {
+        "median_path_ratio": 0.9895138913678847,
+        "worst_path_ratio": 1.0048456321579275,
+        "worst_scenario": "s02",
+        "better_scenarios": 19,
+        "median_altitude_ratio": 1.078867001943161,
+        "worst_altitude_ratio": 1.7554846758667255,
+        "median_airspeed_ratio": 1.0238801426752666,
+        "worst_airspeed_ratio": 1.9134291650352078,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 1.0,
+          "s02": 1.0048456321579275,
+          "s03": 0.9879779439432942,
+          "s04": 0.968190200117201,
+          "s05": 0.9746481094310605,
+          "s06": 1.0007255726369342,
+          "s07": 0.9007070499986379,
+          "s08": 0.9806406793588645,
+          "s09": 0.9813216237510002,
+          "s10": 0.9869219621899818,
+          "s11": 0.9922578977953994,
+          "s12": 1.0001181502542993,
+          "s13": 0.9750304740508016,
+          "s14": 0.9603841463648398,
+          "s15": 0.9910498387924753,
+          "s16": 0.9656751873438537,
+          "s17": 1.0,
+          "s18": 0.9991988856670859,
+          "s19": 0.9849170281907482,
+          "s20": 0.9914758094101256,
+          "s21": 0.9995160518328666,
+          "s22": 0.9934662985174014,
+          "s23": 0.9629261595301392,
+          "s24": 0.9935070882659127
+        }
+      },
+      "P2: hjb+tecs / q+tecs": {
+        "median_path_ratio": 1.000409511382474,
+        "worst_path_ratio": 1.111953312834048,
+        "worst_scenario": "s22",
+        "better_scenarios": 8,
+        "median_altitude_ratio": 1.0253003889971062,
+        "worst_altitude_ratio": 1.1158103941727446,
+        "median_airspeed_ratio": 0.9582679361256186,
+        "worst_airspeed_ratio": 1.0097621030191835,
+        "failures": 0,
+        "other_failures": 0,
+        "path_ratio_by_scenario": {
+          "s01": 1.0,
+          "s02": 1.0524839414143103,
+          "s03": 1.007922373413018,
+          "s04": 1.000296271953866,
+          "s05": 0.9943117405536179,
+          "s06": 1.0588080033891976,
+          "s07": 0.9811392442528779,
+          "s08": 1.000522750811082,
+          "s09": 1.0102148455849587,
+          "s10": 0.9909623146417494,
+          "s11": 1.0361739727841028,
+          "s12": 1.0009810931426275,
+          "s13": 1.0001236761360366,
+          "s14": 1.0045964830102039,
+          "s15": 0.9995197461747589,
+          "s16": 0.9958108087685205,
+          "s17": 1.0,
+          "s18": 0.9966465624949091,
+          "s19": 0.9719051297406123,
+          "s20": 1.0067312190994313,
+          "s21": 1.0054154664055415,
+          "s22": 1.111953312834048,
+          "s23": 1.0105659817560706,
+          "s24": 0.9934647949161337
+        }
+      }
+    },
+    "arms": {
+      "none+tecs": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 11.437194187530661,
+          "worst": 18.558261572176463
+        },
+        "max_path_error_m": {
+          "median": 23.118423310564783,
+          "worst": 35.40072696393952
+        },
+        "final_path_error_m": {
+          "median": 8.352796287797975,
+          "worst": 24.080317895420887
+        },
+        "altitude_rms_m": {
+          "median": 7.137751188894315,
+          "worst": 11.520455564473165
+        },
+        "airspeed_rms_mps": {
+          "median": 2.919060344893406,
+          "worst": 4.5247838824945825
+        },
+        "activity": {
+          "median": 0.024604157199084393,
+          "worst": 0.0338930356848403
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 1.0,
+          "worst": 1.0
+        },
+        "residual_active_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        }
+      },
+      "q+tecs": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 11.1777371810213,
+          "worst": 18.400999289671194
+        },
+        "max_path_error_m": {
+          "median": 23.555453229900376,
+          "worst": 35.16604305240213
+        },
+        "final_path_error_m": {
+          "median": 7.2726527944865715,
+          "worst": 23.964210941068057
+        },
+        "altitude_rms_m": {
+          "median": 8.441882966702806,
+          "worst": 11.788761649152395
+        },
+        "airspeed_rms_mps": {
+          "median": 3.3621334662226294,
+          "worst": 4.920277133169826
+        },
+        "activity": {
+          "median": 0.026188997462828288,
+          "worst": 0.03574929984754523
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 1.0,
+          "worst": 1.0
+        },
+        "residual_active_fraction": {
+          "median": 0.7070000000000001,
+          "worst": 0.9543111111111111
+        }
+      },
+      "hjb+tecs": {
+        "failures": 0,
+        "path_rms_m": {
+          "median": 11.080223708364713,
+          "worst": 18.392162139374072
+        },
+        "max_path_error_m": {
+          "median": 23.133835610946694,
+          "worst": 34.80427174178211
+        },
+        "final_path_error_m": {
+          "median": 7.3504390591976065,
+          "worst": 24.010793324979705
+        },
+        "altitude_rms_m": {
+          "median": 8.800878930965471,
+          "worst": 12.162891353636688
+        },
+        "airspeed_rms_mps": {
+          "median": 3.1312677675175227,
+          "worst": 4.438318288992728
+        },
+        "activity": {
+          "median": 0.02592175481816166,
+          "worst": 0.03558983661552757
+        },
+        "saturation_fraction": {
+          "median": 0.0,
+          "worst": 0.0
+        },
+        "tecs_active_fraction": {
+          "median": 1.0,
+          "worst": 1.0
+        },
+        "residual_active_fraction": {
+          "median": 0.5168277777777778,
+          "worst": 0.9430111111111111
+        }
+      }
+    }
+  }
+}
