@@ -2,26 +2,29 @@
 """Write PNG figures from packaged CSV/JSON experiment result data.
 
 The script does not run simulations or modify raw result files. It reads
-``experiments/results/data`` and writes PNG files under ``experiments/results/figures``.
+``experiments/paper-benchmark/raw`` and writes PNG files under ``experiments/paper-benchmark/figures``.
 """
 from __future__ import annotations
 
 import json
 import math
 from pathlib import Path
-from textwrap import wrap
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LogNorm, TwoSlopeNorm
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LogNorm, TwoSlopeNorm
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "experiments" / "results" / "data"
-FIG = ROOT / "experiments" / "results" / "figures"
+PAPER = ROOT / "experiments" / "paper-benchmark"
+FULL = PAPER / "raw" / "full-duration"
+COMPARATIVE = FULL / "comparative"
+COARSE_COMPARATIVE = PAPER / "raw" / "coarse-20x50" / "comparative"
+FIG = PAPER / "figures"
 
 METHOD_ORDER = ["fixed_matlab_autopilot", "online_q_learning", "sharq_hjb"]
 METHOD_LABEL = {
@@ -421,7 +424,7 @@ def load_timeseries() -> dict[str, pd.DataFrame]:
     out = {}
     for sub, method in [("baseline", "fixed_matlab_autopilot"), ("baseline-q", "online_q_learning"), ("sharq-hjb", "sharq_hjb")]:
         rows = []
-        path = DATA / "timeseries" / sub / "steps.jsonl"
+        path = FULL / sub / "steps.jsonl"
         with path.open() as f:
             for line in f:
                 if line.strip():
@@ -500,10 +503,10 @@ def fig12_profile(ep: pd.DataFrame):
 
 
 def main() -> None:
-    agg = pd.read_csv(DATA / "aggregate_by_method.csv")
-    ep = pd.read_csv(DATA / "all_episode_summary.csv")
-    coarse = pd.read_csv(DATA / "coarse_20x50_aggregate_by_method.csv")
-    fight = pd.read_csv(DATA / "fight_mode_60s_smoke.csv")
+    agg = pd.read_csv(COMPARATIVE / "aggregate_by_method.csv")
+    ep = pd.read_csv(COMPARATIVE / "all_episode_summary.csv")
+    coarse = pd.read_csv(COARSE_COMPARATIVE / "aggregate_by_method.csv")
+    fight = pd.read_csv(COMPARATIVE / "fight_mode_60s_smoke.csv")
 
     fig01_framework()
     fig02_pipeline()

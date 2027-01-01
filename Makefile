@@ -3,21 +3,21 @@
 .PHONY: setup test lint type smoke manifest verify-manifest check clean
 
 setup:
-	python3 -m pip install -e './backend[dev,experiments]'
-	npm install
+	python3 -m pip install -e '.[dev,experiments]'
+	npm --prefix web install
 
 test:
-	cd backend && python3 -m pytest -q
+	python3 -m pytest -q
 
 lint:
-	cd backend && ruff check .
+	ruff check .
 
 type:
-	cd backend && pyright src tests
-	npm run lint
+	pyright
+	npm --prefix web run lint
 
 smoke:
-	cd backend && PYTHONPATH=src python3 -m uavsim.experiment_runner benchmark \
+	PYTHONPATH=src python3 -m uavsim.cli benchmark run \
 		--output-dir /tmp/uavsim-benchmark-smoke \
 		--max-scenarios 1 \
 		--duration 2 \
@@ -33,6 +33,6 @@ verify-manifest:
 check: lint type test verify-manifest
 
 clean:
-	find backend -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
-	rm -rf backend/.pytest_cache backend/.ruff_cache
-	rm -rf dist node_modules/.vite
+	find src tests scripts -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
+	rm -rf .pytest_cache .ruff_cache build dist src/*.egg-info
+	rm -rf web/dist web/node_modules/.vite

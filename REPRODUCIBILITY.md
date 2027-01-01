@@ -7,27 +7,24 @@ This document defines the files and commands needed to inspect the simulation co
 Raw benchmark outputs live under:
 
 ```text
-experiments/results/raw/full-duration/
-experiments/results/raw/coarse-20x50/
+experiments/paper-benchmark/raw/full-duration/
+experiments/paper-benchmark/raw/coarse-20x50/
 ```
 
-The compact data package used by table and figure scripts lives under:
-
-```text
-experiments/results/data/
-```
-
-After changing raw benchmark outputs, refresh compact data, tables, figures, and hashes:
+The table and figure scripts read these files directly. After changing raw benchmark outputs, refresh tables, figures, and hashes:
 
 ```bash
-python scripts/sync_results.py
 python scripts/export_tables.py
 python scripts/write_figures.py
+python scripts/write_readme_figures.py   # the chart of the README, from experiments/fair-comparison/runs.csv
 make manifest
 make verify-manifest
 ```
 
-The manifest lists every tracked file, so refresh it with each change. The result files under `experiments/results/` are unchanged since the first release.
+With pandas 2.3.3 and matplotlib 3.10.8 both scripts rebuild the stored tables and figures byte for byte. Other versions change the last digit
+of some table values (relative difference below 1e-12) and the layout of the figures.
+
+The manifest lists every tracked file, so refresh it with each change. The stored numbers under `experiments/paper-benchmark/` are unchanged since the first release.
 
 ## Environment
 
@@ -45,17 +42,17 @@ The backend declares Python `>=3.10`; numeric results can vary slightly across N
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e './backend[dev,experiments]'
-cd backend
+python -m pip install -e '.[dev,experiments]'
 python -m py_compile $(find src tests -name '*.py' -print)
 ruff check .
-pyright src tests
+pyright
 python -m pytest -q
 ```
 
 ## Frontend quality gate
 
 ```bash
+cd web
 npm install
 npm run lint
 npm run build
@@ -70,8 +67,7 @@ Use a temporary output directory for a quick environment sanity check:
 
 ```bash
 . .venv/bin/activate
-cd backend
-python -m uavsim.experiment_runner benchmark \
+uavsim benchmark run \
   --output-dir /tmp/uavsim-benchmark-smoke \
   --max-scenarios 1 \
   --duration 2 \
@@ -84,13 +80,12 @@ This checks the benchmark pipeline but does not replace the stored full result s
 
 ```bash
 . .venv/bin/activate
-cd backend
-python -m uavsim.experiment_runner benchmark \
-  --output-dir ../experiments/results/raw/full-duration \
+uavsim benchmark run \
+  --output-dir experiments/paper-benchmark/raw/full-duration \
   --step-log-stride 10
 
-python -m uavsim.experiment_runner benchmark \
-  --output-dir ../experiments/results/raw/coarse-20x50 \
+uavsim benchmark run \
+  --output-dir experiments/paper-benchmark/raw/coarse-20x50 \
   --seed-count 50 \
   --duration 8 \
   --step-log-stride 0 \
@@ -98,11 +93,9 @@ python -m uavsim.experiment_runner benchmark \
   --sample-time 0.02
 ```
 
-Then refresh compact result surfaces:
+Then refresh the tables and figures:
 
 ```bash
-cd ..
-python scripts/sync_results.py
 python scripts/export_tables.py
 python scripts/write_figures.py
 ```
@@ -124,9 +117,8 @@ python scripts/write_figures.py
 
 The full-duration benchmark uses 20 matched scenario definitions for all three controller modes. Scenario fields include profile, seed, duration, target altitude, circle diameter/airspeed/direction, straight length, lookahead, steady wind N/E/D, body gust u/v/w, and turbulence standard deviation. See:
 
-- `backend/src/uavsim/benchmark/scenarios.py` (`REFERENCE_BENCHMARK_SCENARIOS`)
-- `experiments/results/raw/full-duration/scenario_catalog.json`
-- `experiments/results/data/scenario_catalog.json`
+- `src/uavsim/benchmark/scenarios.py` (`REFERENCE_BENCHMARK_SCENARIOS`)
+- `experiments/paper-benchmark/raw/full-duration/scenario_catalog.json`
 
 ## Claim boundaries to preserve
 

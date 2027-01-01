@@ -1,78 +1,72 @@
 # Development
 
-Use this workflow to keep changes small, testable, and aligned with the simulator architecture.
+How to propose a change is in [CONTRIBUTING.md](../CONTRIBUTING.md). This page shows how to work on the code.
 
-## Safe workflow
+## Set up
 
-1. Read the relevant source files before editing; do not trust stale documentation alone.
-2. Keep each change small and bounded.
-3. If dynamics, autopilot, API frames, residual algorithms, frontend mapping, trace, or camera behavior changes, update the matching documentation in the same change.
-4. Run focused validation first, then broader validation when the change is non-trivial.
-5. If validation fails, fix it or report it clearly. Do not claim completion with failing checks.
+```bash
+git clone https://github.com/PhiniteLab/residual-shield
+cd residual-shield
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[dev,experiments,docs]'
+```
 
-## Common change areas
+`uv sync --extra dev` does the same with the exact versions of `uv.lock`. For the web page: `cd web && npm ci`.
 
-| Need | Files |
+## Check
+
+| Part | Command | In CI |
+| --- | --- | --- |
+| Python style | `ruff check .` | each push |
+| Python types | `pyright` | each push |
+| Python tests | `python -m pytest -q` | each push on Linux; Python 3.10 to 3.13 on Linux, macOS and Windows after a merge and weekly |
+| Examples | `python examples/fly_a_route.py`, and so on | each push |
+| Web types and build | `npm run lint && npm run build` in `web/` | each push |
+| Web in a browser | `npx playwright install chromium`, then `npm run smoke:browser` in `web/` | after a merge and weekly |
+| Documentation | `mkdocs build --strict` | each push |
+
+`make lint type test` runs the Python checks and the web types together.
+
+## Which files belong to a change
+
+| Change | Files |
 | --- | --- |
-| Dynamics / forces | `backend/src/uavsim/dynamics.py`, `forces_moments.py`, backend tests |
-| Autopilot | `backend/src/uavsim/autopilot.py`, `runtime.py`, backend tests |
-| Compact mission guidance | `backend/src/uavsim/missions.py`, `guidance.py`, `backend/tests/test_uavsim_server.py` |
-| Fight Mode guidance | `missions.py`, `test_uavsim_server.py`, frontend profile UI, docs |
-| Tabular Q residual logic | `backend/src/uavsim/q_learning.py`, tests, API docs if metrics change |
-| HJB residual logic | `backend/src/uavsim/sharq_hjb.py`, tests, API docs if metrics change |
-| WebSocket frame | `frames.py`, `backendMessages.ts`, `telemetryTypes.ts`, `frameMapper.ts`, docs |
-| Frontend trace/performance | `FlightTraces.tsx`, `TrajectoryCharts.tsx`, `simulationStore.ts`, `docs/frontend.md` |
-| Cinematic camera/UI | `CinematicCameraRig.tsx`, `CinematicTelemetryOverlay.tsx`, `simulationStore.ts`, `styles/global.css` |
+| Aircraft, forces | `dynamics.py`, `forces_moments.py`, `configs/aircraft/`, `tests/test_uavsim_core.py` |
+| Autopilot | `autopilot.py`, `gain_schedule.py`, `runtime.py`, `tests/test_uavsim_core.py` |
+| Routes | `missions.py`, `guidance.py`, `tests/test_uavsim_server.py` |
+| Built-in supervisors | `q_learning.py`, `sharq_hjb.py`, `tests/test_uavsim_core.py`, [Controllers](controllers.md) |
+| Your controller, Gymnasium | `policy.py`, `envs/`, `tests/test_policy_and_env.py`, [Gymnasium](gymnasium.md) |
+| WebSocket frame | `frames.py`, `web/src/simulation/contracts/`, `web/src/simulation/backend/frameMapper.ts`, `tests/test_uavsim_server.py`, [WebSocket API](api-websocket.md) |
+| Fair comparison | `fair_comparison/`, `tests/test_fair_comparison.py`, the protocol first |
+| README figures | `scripts/write_readme_figures.py` |
 
-## Required validation commands
+## What must stay true
 
-Backend:
+- The autopilot flies in every mode. A supervisor changes only airspeed, altitude and heading commands.
+- "No change" is always an allowed action, and the command stays within its limits.
+- All controllers get the same equipment outside `PUBLISHED_OPTIONS`.
+- The stored results reproduce with `PUBLISHED_OPTIONS`. New behaviour gets a switch in `RuntimeOptions`.
+- The frame shows why a supervisor acted.
 
-```bash
-cd backend
-../.venv/bin/python -m py_compile $(find src tests -name '*.py' -print)
-../.venv/bin/ruff check .
-../.venv/bin/pyright src tests
-../.venv/bin/python -m pytest -q
+## Look into a flight
+
+This prints the speed, altitude and throttle of a `fight_mode` flight every five seconds. Use it when the aircraft loses speed or the reference runs away.
+
+```python
+from uavsim.runtime import Runtime
+
+rt = Runtime.create("fight_mode")
+for step in range(1, 6001):
+    info = rt.step()
+    if step % 500 == 0:
+        airspeed, altitude, _ = info["commands"]
+        print(f"{rt.t:5.1f} s  airspeed {info['Va']:5.1f} of {airspeed:5.1f} m/s  "
+              f"altitude {-rt.x[2]:5.1f} of {altitude:5.1f} m  throttle {info['delta'][3]:4.2f}")
 ```
 
-Frontend:
+## Release
 
-```bash
-npm run lint
-npm run build
-```
-
-Browser smoke:
-
-```bash
-npm run smoke:browser
-```
-
-## Residual-supervisor rule
-
-When changing Q-learning or HJB residual logic, preserve these invariants unless you intentionally document and test a new contract:
-
-- the fixed autopilot stays in the loop in every mode;
-- supervisor residuals modify only `[Va_c, h_c, chi_c]`;
-- the [TECS helper](../README.md#energy-allocation-helper) is off by default and never differs between modes outside `PUBLISHED_OPTIONS`;
-- the no-op action remains available;
-- command outputs are clipped to the allowed command envelope;
-- high load/saturation risk can restrict residual choices;
-- telemetry exposes enough metrics to audit why an action was selected.
-
-## Fight Mode rule
-
-When changing Fight Mode, inspect:
-
-- `Va` and `Va_c`,
-- throttle floor and throttle collapse,
-- altitude command rate,
-- heading command rate,
-- horizontal reference error,
-- visual bank direction from heading error,
-- browser camera/trace snapping.
-
-## Frontend performance rule
-
-Do not reintroduce unbounded allocation in render loops. Prefer bounded telemetry history, stable `BufferGeometry`, `InstancedMesh`, explicit disposal, downsampled chart data, and render-side smoothing for 10 Hz telemetry.
+1. Set the version in `pyproject.toml`, `uv.lock`, `web/package.json`, `web/package-lock.json`, `CITATION.cff` and `src/uavsim/server.py`.
+2. Add a section to `CHANGELOG.md` and run `make manifest`.
+3. Push a tag such as `v0.1.0`. The release workflow builds the wheel and the source archive and attaches them to the release.

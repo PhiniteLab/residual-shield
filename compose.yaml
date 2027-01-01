@@ -1,0 +1,16 @@
+# docker compose up   ->   http://localhost:3000
+# Both ports are open to this computer only.
+services:
+  api:
+    build: {context: ., target: api}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  web:
+    build: {context: ., target: web}
+    ports: ["127.0.0.1:3000:8080"]
+    depends_on:
+      api: {condition: service_healthy}

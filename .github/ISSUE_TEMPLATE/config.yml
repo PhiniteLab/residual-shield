@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/PhiniteLab/residual-shield/discussions
+    about: Ask how something works or show what you built.
+  - name: Security problem
+    url: https://github.com/PhiniteLab/residual-shield/security/advisories/new
+    about: Report it in private. Only the maintainers can read it.

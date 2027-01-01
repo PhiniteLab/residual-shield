@@ -1,0 +1,8 @@
+Land: aerial photos (National Agriculture Imagery Program) and elevation (3D Elevation Program) through the
+U.S. Geological Survey, public domain. https://www.usgs.gov
+
+Sky and ground materials: Poly Haven, CC0 1.0. https://polyhaven.com/license
+  sky      https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+  cliff    https://polyhaven.com/a/cliff_side
+  ground   https://polyhaven.com/a/rocky_trail
+  asphalt  https://polyhaven.com/a/aerial_asphalt_01

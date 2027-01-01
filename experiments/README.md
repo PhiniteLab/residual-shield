@@ -1,41 +1,23 @@
-# Experiment Package
-
-This directory is the single place for claim statements and result files.
-
-Canonical experiment paths are rooted here. No alternate result root is part of this package.
+# Experiments
 
 ```text
 experiments/
-  claims/                 # plain-language claims and their code/result links
-  results/
-    raw/                  # backend runner outputs
-    data/                 # compact CSV/JSON/JSONL result data
-    tables/               # CSV table outputs
-    figures/              # PNG figure outputs only
-  fair-comparison/        # pre-registered comparison at equal equipment: protocol, scenarios, runs
+  CLAIMS.md               # what the code and the results support, and what they do not
+  fair-comparison/        # pre-registered comparison on equal terms: protocol, scenarios, runs, verdict
+  paper-benchmark/        # stored benchmark of the paper
+    raw/                  # files as written by `uavsim benchmark run`
+    tables/               # CSV tables made from raw/
+    figures/              # PNG figures made from raw/
 ```
 
-## What belongs here
+Start with the [fair comparison](fair-comparison/RESULTS.md). The [paper benchmark](paper-benchmark/README.md) is kept so that its numbers can
+be checked; it does not show better path tracking.
 
-- Claims that describe what the code demonstrates.
-- Raw benchmark results from the backend experiment runner.
-- Compact result data used by table and figure scripts.
-- CSV tables.
-- PNG figures.
-
-## What does not belong here
-
-- Private notes.
-- Upload bundles.
-- Local virtual environments.
-- Dependency folders.
-- Non-PNG figure formats.
-
-## Main commands
+Rebuild the tables and figures, and check every stored file:
 
 ```bash
-python scripts/sync_results.py
+python -m pip install -e '.[experiments]'
 python scripts/export_tables.py
 python scripts/write_figures.py
-sha256sum -c reproducibility/MANIFEST.sha256
+make verify-manifest
 ```

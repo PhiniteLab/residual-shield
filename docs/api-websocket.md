@@ -15,6 +15,23 @@ Health response:
 {"status":"ok"}
 ```
 
+## A client in Python
+
+Start `uavsim serve` in one terminal and run this in another. The package `websockets` comes with the installation.
+
+```python
+import json
+from websockets.sync.client import connect
+
+with connect("ws://localhost:8000/ws/uav-digital-twin") as socket:
+    socket.send(json.dumps({"command": "start", "controller": "sharq_hjb", "effects": {"steady_wind_e": 4}}))
+    for _ in range(50):
+        frame = json.loads(socket.recv())
+    print(frame["timestamp"], frame["uav_state"]["position"])
+```
+
+Each connection has a simulation of its own, which starts at once and runs in real time.
+
 ## Command message
 
 The frontend sends JSON commands. Invalid command, profile, controller, or effect values are rejected without corrupting runtime state.
@@ -70,7 +87,7 @@ online_q_learning      -> tabular Q residuals on [Va_c, h_c, chi_c]
 sharq_hjb              -> HJB/Bellman-scored and risk-filtered residuals on [Va_c, h_c, chi_c]
 ```
 
-The live server flies the corrected defaults; the [TECS helper](../README.md#energy-allocation-helper) is off.
+The live server flies the corrected defaults; the [TECS helper](controllers.md#energy-allocation-helper) is off.
 
 Supported profiles:
 
@@ -83,9 +100,16 @@ figure_eight
 racetrack
 loiter_orbit
 fight_mode
+route_circle
+route_figure_eight
+route_racetrack
+route_square
+route_survey
+route_spiral
+route_custom
 ```
 
-`fight_mode` uses a progress-tied S-turn/climb-dive reference. Other profiles use compact waypoint/orbit references.
+`fight_mode` uses a progress-tied S-turn/climb-dive reference. The `route_` profiles follow a path that is fixed on the ground; `route_custom` also needs `waypoints`, and the server announces each of these routes with one extra message: see [Routes](routes.md#over-the-websocket). The other profiles fly the compact mission of the paper.
 
 ## Effect clamp ranges
 
@@ -171,8 +195,8 @@ Backend display yaw is wrapped to `[-180°, 180°]`. The frontend additionally s
 
 When changing `simulation_frame`, update these surfaces together:
 
-1. `backend/src/uavsim/frames.py` frame construction.
-2. `src/simulation/contracts/backendMessages.ts` TypeScript contract.
-3. `src/simulation/contracts/telemetryTypes.ts` UI telemetry shape if mapped fields change.
-4. `backend/tests/test_uavsim_server.py` schema and runtime tests.
+1. `src/uavsim/frames.py` frame construction.
+2. `web/src/simulation/contracts/backendMessages.ts` TypeScript contract.
+3. `web/src/simulation/contracts/telemetryTypes.ts` UI telemetry shape if mapped fields change.
+4. `tests/test_uavsim_server.py` schema and runtime tests.
 5. This document.

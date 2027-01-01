@@ -1,15 +1,14 @@
 # Fair comparison
 
-The question, design and decision rule are in [PROTOCOL.md](PROTOCOL.md), the outcome in [RESULTS.md](RESULTS.md). The code is `backend/src/uavsim/fair_comparison/`.
+The question, design and decision rule are in [PROTOCOL.md](PROTOCOL.md), the outcome in [RESULTS.md](RESULTS.md). The code is `src/uavsim/fair_comparison/`.
 
 ```bash
-cd backend
 export OMP_NUM_THREADS=1
-uavsim-fair-comparison scenarios           # draws scenarios.json; refuses to replace a different one
-uavsim-fair-comparison check --workers 10  # protocol section 8, items 1-4; writes check.json
-uavsim-fair-comparison run --workers 10    # main campaign, 1680 runs; continues where it stopped
-uavsim-fair-comparison run --campaign lookahead --workers 10  # protocol section 11, 720 runs
-uavsim-fair-comparison analyse             # needs both complete tables; writes analysis.json and RESULTS.md
+uavsim fair-comparison scenarios           # draws scenarios.json; refuses to replace a different one
+uavsim fair-comparison check --workers 10  # protocol section 8, items 1-4; writes check.json
+uavsim fair-comparison run --workers 10    # main campaign, 1680 runs; continues where it stopped
+uavsim fair-comparison run --campaign lookahead --workers 10  # protocol section 11, 720 runs
+uavsim fair-comparison analyse             # needs both complete tables; writes analysis.json and RESULTS.md
 ```
 
 `run` starts only if `check.json` passed for the same git commit and the same source hash. The hash covers the package, the

@@ -1,0 +1,54 @@
+# mkdocs serve   ->   http://127.0.0.1:8000/residual-shield/
+site_name: Residual Shield
+site_description: An open flight simulator for fixed-wing drones, made for testing controllers on top of an autopilot.
+site_url: https://phinitelab.github.io/residual-shield/
+repo_url: https://github.com/PhiniteLab/residual-shield
+repo_name: PhiniteLab/residual-shield
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  icon:
+    logo: material/airplane
+  font: false
+  features: [content.code.copy, navigation.sections, navigation.footer, navigation.top, search.highlight]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      toggle: {icon: material/weather-night, name: Dark}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      toggle: {icon: material/weather-sunny, name: Light}
+
+nav:
+  - Home: README.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - Routes: routes.md
+  - Controllers: controllers.md
+  - Your own controller and Gymnasium: gymnasium.md
+  - Fair comparison: fair-comparison.md
+  - Reproducing the paper: reproducing.md
+  - Reference:
+      - Command line: cli.md
+      - WebSocket API: api-websocket.md
+      - Web interface: frontend.md
+      - Python package: backend.md
+  - Development: development.md
+  - Live demo: https://phinitelab.github.io/residual-shield/demo/
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets: {check_paths: true}
+
+plugins: [search]
+hooks: [scripts/mkdocs_links.py]
+
+validation:
+  links: {anchors: warn, unrecognized_links: warn}

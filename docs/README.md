@@ -1,68 +1,32 @@
-# Documentation Index
+# Residual Shield
 
-This directory explains the UAV command-supervision system in plain English. The goal is to describe what the code does, how the controllers are connected, and how to run and validate the repository.
+An open flight simulator for fixed-wing drones, made for testing controllers that sit on top of an autopilot.
 
-## Recommended reading order
+![The aircraft on its route in the live 3D view](../assets/hero.jpg)
 
-1. [`setup.md`](setup.md) — install Python and Node dependencies.
-2. [`running.md`](running.md) — run the backend, frontend, and offline benchmark CLI.
-3. [`architecture.md`](architecture.md) — understand the runtime data flow and controller loop.
-4. [`backend.md`](backend.md) — map the Python modules and residual-supervision algorithms.
-5. [`api-websocket.md`](api-websocket.md) — inspect command messages and telemetry frames.
-6. [`frontend.md`](frontend.md) — understand the React/Three.js visualization layer.
-7. [`high-speed-140.md`](high-speed-140.md) — read the gain-schedule and high-speed mission notes.
-8. [`testing.md`](testing.md) — run the quality gates and smoke checks.
-9. [`development.md`](development.md) — use the safe change workflow.
+**[Live demo](https://phinitelab.github.io/residual-shield/demo/)** · **[Get started](getting-started.md)** · **[Paper](https://arxiv.org/abs/2606.01397)**
 
-## System picture
+The simulator has a rigid aircraft with 12 states, wind and gusts, actuator limits and a gain-scheduled autopilot. A *supervisor* may shift what the autopilot is asked to do: airspeed, altitude and heading, each by a small amount. It never moves a control surface itself. The supervisor can be yours, one of the two that come with it, or none.
 
-```text
-React/Vite frontend
-  ├─ operator UI: controls, instruments, telemetry, charts
-  ├─ cinematic UI: large 3D scene and compact HUD
-  ├─ WebSocket client: ws://localhost:8000/ws/uav-digital-twin
-  └─ Three.js aircraft/terrain/path visualization
-        │
-        │ JSON command / simulation_frame telemetry
-        ▼
-FastAPI backend (`uavsim.server`)
-  ├─ mission/profile reference generator
-  ├─ optional residual supervisor: Q-learning or HJB residual
-  ├─ fixed/gain-scheduled autopilot
-  ├─ TECS helper (off by default)
-  ├─ actuator limits and lag
-  ├─ wind/gust/turbulence model
-  └─ 12-state rigid-body RK4 dynamics
-```
+![Route, supervisor, autopilot and aircraft in one loop](../assets/architecture-light.svg#gh-light-mode-only)
+![Route, supervisor, autopilot and aircraft in one loop](../assets/architecture-dark.svg#gh-dark-mode-only)
 
-## Main idea
+Whether a supervisor helps is a question of measurement. The repository therefore includes a [comparison on equal terms](fair-comparison.md): the same routes, wind and gusts for every controller, with the rule for success written down before the flights.
 
-The repository studies **command supervision**, not direct actuator learning.
+## Where to go
 
-The nominal guidance command is:
+| You want to | Read |
+| --- | --- |
+| fly within a minute | [Getting started](getting-started.md) |
+| understand the loop and the words | [Concepts](concepts.md) |
+| know what the built-in controllers do | [Controllers](controllers.md) |
+| fly your own controller or train a policy | [Gymnasium and your own controller](gymnasium.md) |
+| look up a command | [Command line](cli.md) |
+| drive the simulator from another program | [WebSocket API](api-websocket.md) |
+| see what the controllers gain | [Fair comparison](fair-comparison.md) |
+| check the numbers of the paper | [Reproducing the paper](reproducing.md) |
+| change the code | [Development](development.md) |
 
-```text
-r = [Va_c, h_c, chi_c]
-```
+## What it is not
 
-The residual supervisors can add only one small residual from a finite action set:
-
-```text
-Δr = [ΔVa_c, Δh_c, Δchi_c]
-```
-
-The adjusted command is clipped and then passed to the fixed autopilot. The learning layer outputs only this command residual, which keeps every action inspectable.
-
-## Controller modes
-
-- `fixed_matlab_autopilot` — nominal guidance and fixed/gain-scheduled autopilot only.
-- `online_q_learning` — tabular Q-learning chooses bounded command residuals.
-- `sharq_hjb` — HJB/Bellman-inspired candidate scoring and finite-action risk filtering chooses bounded command residuals.
-
-
-## Important boundaries
-
-- The backend is a simulator, not a certified flight controller.
-- The 3D aircraft mesh is visual only and is not used by the physics model.
-- The HJB residual supervisor uses a finite residual-action abstraction and a semi-discrete value surrogate; it does not solve a continuous high-dimensional HJB PDE.
-- Safety metrics are simulator diagnostics, not certification guarantees.
+It is a simulation. Nothing here was flown, tested with flight hardware or certified, and no result is a promise about a real aircraft.

@@ -1,0 +1,365 @@
+@import "@fontsource/b612/latin-400.css";
+@import "@fontsource/b612/latin-700.css";
+@import "tailwindcss";
+
+/* B612 was drawn for the cockpit screens of Airbus aircraft. Magenta is the colour of the active route on
+   such screens; keep it in step with `components/scene/constants.ts`. */
+@theme {
+  --font-sans: "B612", ui-sans-serif, system-ui, sans-serif;
+  --color-night: #101a33;
+  --color-dusk: #223057;
+  --color-seam: #3d4c7a;
+  --color-haze: #a9b5d6;
+  --color-ice: #f0f4ff;
+  --color-route: #ff5fb7;
+  --color-flown: #8fe6ff;
+  --color-alert: #ffb35c;
+  --color-go: #54e08a;
+  --color-fault: #ff7b7b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0e1834;
+  color: var(--color-ice);
+  overflow: hidden;
+}
+
+canvas {
+  touch-action: none;
+}
+
+@layer components {
+  .panel {
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--color-night) 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .button {
+    border-radius: 8px;
+    background: var(--color-dusk);
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8125rem;
+    color: var(--color-ice);
+    cursor: pointer;
+  }
+
+  .button:hover:not(:disabled) {
+    background: var(--color-seam);
+  }
+
+  .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .choice {
+    border-radius: 8px;
+    background: var(--color-dusk);
+    cursor: pointer;
+  }
+
+  .choice:hover {
+    background: var(--color-seam);
+  }
+
+  .choice[aria-pressed="true"],
+  .choice:has(:checked) {
+    background: var(--color-ice);
+    color: var(--color-night);
+  }
+
+  .choice .secondary {
+    opacity: 0.72;
+  }
+
+  .button-go {
+    background: var(--color-ice);
+    color: var(--color-night);
+    font-weight: 700;
+  }
+
+  .button-go:hover:not(:disabled) {
+    background: #fff;
+  }
+
+  /* A line over the 3D view that opens a choice. */
+  .chooser {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    border-radius: 8px;
+    background: var(--color-dusk);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .chooser:hover,
+  .chooser[aria-expanded="true"] {
+    background: var(--color-seam);
+  }
+
+  .chooser-panel {
+    background: var(--color-night);
+    box-shadow: 0 0 0 1px var(--color-seam);
+  }
+
+  /* One of a few, side by side. */
+  .switch {
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 2px;
+    border-radius: 8px;
+    background: var(--color-dusk);
+    padding: 2px;
+  }
+
+  .switch > button {
+    border-radius: 6px;
+    padding: 0.3125rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    color: var(--color-haze);
+    cursor: pointer;
+  }
+
+  .switch.snug {
+    grid-auto-columns: auto;
+  }
+
+  .switch > button:hover {
+    color: var(--color-ice);
+  }
+
+  .switch > button[aria-pressed="true"] {
+    background: var(--color-ice);
+    color: var(--color-night);
+  }
+
+  .key {
+    display: inline-block;
+    min-width: 1.75rem;
+    border-radius: 5px;
+    background: var(--color-dusk);
+    padding: 0.125rem 0.5rem;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.8125rem;
+  }
+}
+
+/* As tall as the window allows, and wide enough for the map at that height. */
+.route-dialog {
+  width: min(46rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  overflow: hidden auto;
+  background: var(--color-night);
+}
+
+.route-dialog:has(.route-map) { width: fit-content; max-width: calc(100vw - 1.5rem); }
+
+.route-map {
+  aspect-ratio: 8 / 9;
+  width: min(calc(100vw - 4rem), calc((100dvh - 5rem) * 8 / 9), 44rem);
+  touch-action: none;
+}
+
+.route-point:focus { outline: none; }
+.route-point:focus-visible circle:nth-child(2) { stroke: var(--color-ice); stroke-width: 4; }
+
+@media (min-width: 48rem) {
+  .route-map { width: min(calc(100vw - 21rem), calc((100dvh - 5rem) * 8 / 9), 44rem); }
+}
+
+@media (max-width: 47.99rem) {
+  .route-map { width: min(calc(100vw - 3.5rem), calc(58dvh * 8 / 9)); justify-self: center; }
+}
+
+dialog::backdrop {
+  background: rgb(10 18 40 / 0.6);
+}
+
+/* Operator view. On a wide screen the instruments lie around the 3D view, which fills the page behind them; on a
+   smaller one the 3D view stays at the top and the instruments scroll below it. */
+.deck-main {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden auto;
+}
+
+.deck-scene {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 40dvh;
+  min-height: 13rem;
+  overflow: hidden;
+}
+
+.deck {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "controls" "pfd" "map" "charts";
+  background: #090f22;
+}
+
+.deck-pfd { grid-area: pfd; }
+.deck > .tracking { grid-area: map; }
+.deck > aside { grid-area: controls; }
+.deck > .chart-strip { grid-area: charts; }
+
+.deck-phase {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+.deck-message { inset: 0; }
+.deck-follow { bottom: 0.75rem; left: 0.75rem; }
+
+.tracking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+
+.tracking-map { aspect-ratio: 1; }
+.tracking-values { flex-direction: column; }
+
+.chart-grid {
+  display: grid;
+  gap: 0.75rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 9rem;
+}
+
+@media (min-width: 40rem) {
+  .deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "controls pfd" "controls map" "charts charts";
+  }
+
+  .chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .deck {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "pfd map controls" "charts charts controls";
+  }
+
+  .deck > aside { align-self: start; }
+  .tracking-map { aspect-ratio: auto; }
+}
+
+@media (min-width: 80rem) {
+  .deck-main { overflow: hidden; }
+
+  .deck-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    height: auto;
+  }
+
+  .deck {
+    --side: clamp(18.75rem, 21.5vw, 24rem);
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    /* The credit of the imagery stands below the charts. */
+    padding-bottom: 1.375rem;
+    background: none;
+    pointer-events: none;
+    grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "pfd . controls" "map . controls" "charts charts charts";
+  }
+
+  .deck > * { pointer-events: auto; }
+  .deck > aside { align-self: start; max-height: 100%; }
+
+  .deck-phase, .deck-follow { left: calc(clamp(18.75rem, 21.5vw, 24rem) + 1.75rem); }
+  .deck-follow { bottom: auto; top: 4.5rem; }
+  .deck-message { inset: 0 0 11rem; }
+
+  .chart-strip { height: 11rem; }
+  .chart-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+}
+
+/* Room enough to put the map above its values. */
+@media (min-width: 80rem) and (min-height: 58rem) {
+  .tracking { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .tracking-values { flex-direction: row; }
+  .tracking-numbers { display: grid; grid-template-columns: auto auto; column-gap: 1.5rem; }
+  .tracking-numbers > dl { grid-area: 1 / 2 / span 2; display: flex; gap: 1.5rem; }
+  .tracking-numbers dl > div { margin: 0; }
+  .chart-strip { height: 14rem; }
+  .deck-message { bottom: 14rem; }
+}
+
+@keyframes notice {
+  0% { opacity: 0; transform: translateY(-6px); }
+  8%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+.notice { animation: notice 2.8s both; }
+/* The first answers of a healthy simulator arrive sooner than this. */
+.late { animation: appear 0.25s 0.6s both; }
+.pulse { animation: pulse 1.4s infinite; }
+
+/* Telemetry arrives ten times a second; the instruments glide from one value to the next. */
+.pfd g { transition: transform 110ms linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  .notice { animation: none; }
+  .pfd g { transition: none; }
+}
+
+:focus-visible,
+.choice:has(:focus-visible) {
+  outline: 2px solid var(--color-route);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-flown);
+  height: 1.5rem;
+  cursor: pointer;
+}
+
+.operator-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-seam) transparent;
+}
+
+/* Keeps white text readable over the bright part of the sky. */
+.sky-shade {
+  background: radial-gradient(40rem 13rem at 0 0, rgb(10 24 58 / 0.72), rgb(10 24 58 / 0.5) 40%, rgb(10 24 58 / 0.18) 72%, transparent);
+}
