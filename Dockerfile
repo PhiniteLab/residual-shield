@@ -18,7 +18,7 @@ RUN npm ci
 COPY web ./
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.30-alpine AS web
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS web
 COPY --from=web-build /web/dist /usr/share/nginx/html
 # `npm run dev` can start the simulator for the page. Here it is a container of its own and always on.
 COPY <<'EOF' /etc/nginx/conf.d/default.conf
