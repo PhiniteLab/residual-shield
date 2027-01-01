@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Two images: `api` runs the simulator, `web` serves the built interface. See compose.yaml.
 
-FROM python:3.12-slim AS api
+FROM python:3.15-slim AS api
 WORKDIR /app
 COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
